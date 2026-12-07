@@ -11,7 +11,7 @@ import {
   ChartColumn,
   Settings,
   X,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 defineProps<{
   mobileOpen: boolean
