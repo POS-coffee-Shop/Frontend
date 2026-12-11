@@ -1,2 +1,7 @@
-<script setup lang="ts"></script>
-<style scoped></style>
+<script setup lang="ts">
+import CategoryManagementPage from './categories/CategoryManagementPage.vue'
+</script>
+
+<template>
+	<CategoryManagementPage />
+</template>
