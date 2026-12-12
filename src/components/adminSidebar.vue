@@ -11,7 +11,8 @@ import {
   ChartColumn,
   Settings,
   X,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
+import { RouterLink, useRoute } from 'vue-router'
 
 defineProps<{
   mobileOpen: boolean
@@ -21,13 +22,15 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const route = useRoute()
+
 const menuItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, active: true },
+  { label: 'Dashboard', icon: LayoutDashboard },
   { label: 'Users', icon: Users },
   { label: 'Products', icon: Coffee },
   { label: 'Categories', icon: Shapes },
   { label: 'Inventory', icon: Package },
-  { label: 'POS Checkout', icon: ShoppingBasket },
+  { label: 'POS Checkout', icon: ShoppingBasket, to: '/admin/checkout' },
   { label: 'Sales History', icon: History },
   { label: 'Reports', icon: ChartColumn },
   { label: 'Settings', icon: Settings },
@@ -75,23 +78,46 @@ const menuItems = [
 
     <!-- Menu -->
     <nav class="flex-1 space-y-2 overflow-y-auto px-3">
-      <button
+      <template
         v-for="item in menuItems"
         :key="item.label"
-        class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
-        :class="item.active
-          ? 'bg-[#80594A] font-semibold text-white'
-          : 'text-[#F0E5DC] hover:bg-white/10'"
-        @click="emit('close')"
       >
-        <component
-          :is="item.icon"
-          :size="19"
-          :stroke-width="1.8"
-        />
+        <RouterLink
+          v-if="item.to"
+          :to="item.to"
+          class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
+          :class="route.path.startsWith(item.to)
+            ? 'bg-[#80594A] font-semibold text-white'
+            : 'text-[#F0E5DC] hover:bg-white/10'"
+          @click="emit('close')"
+        >
+          <component
+            :is="item.icon"
+            :size="19"
+            :stroke-width="1.8"
+          />
 
-        <span>{{ item.label }}</span>
-      </button>
+          <span>{{ item.label }}</span>
+        </RouterLink>
+
+        <button
+          v-else
+          type="button"
+          class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
+          :class="route.path === '/admin' && item.label === 'Dashboard'
+            ? 'bg-[#80594A] font-semibold text-white'
+            : 'text-[#F0E5DC] hover:bg-white/10'"
+          @click="emit('close')"
+        >
+          <component
+            :is="item.icon"
+            :size="19"
+            :stroke-width="1.8"
+          />
+
+          <span>{{ item.label }}</span>
+        </button>
+      </template>
     </nav>
 
     <!-- Footer -->

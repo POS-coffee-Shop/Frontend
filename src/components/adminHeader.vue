@@ -8,7 +8,7 @@ import {
   UserRound,
   Settings,
   LogOut,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 defineProps<{
   title: string
