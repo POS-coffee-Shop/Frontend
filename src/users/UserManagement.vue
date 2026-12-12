@@ -7,12 +7,13 @@ import {
   Search,
 } from 'lucide-vue-next'
 
-import AdminLayout from '../components/adminLayout.vue'
 import BaseTable from '../components/BaseTable.vue'
 import UserForm from './UserForm.vue'
 
-import { users } from './userService'
 import type { User, UserFormData } from './userService'
+
+// Empty array: real users will come from the API later.
+const users = ref<User[]>([])
 
 // Table columns
 const columns = [
@@ -68,19 +69,19 @@ const filteredUsers = computed(() => {
   })
 })
 
-// Create user
+// Open create form
 function openCreateForm() {
   selectedUser.value = null
   showForm.value = true
 }
 
-// Edit user
+// Open edit form
 function openEditForm(user: User) {
   selectedUser.value = { ...user }
   showForm.value = true
 }
 
-// Save user
+// Save user (temporary local behavior, not API)
 function saveUser(data: UserFormData) {
   if (selectedUser.value) {
     const index = users.value.findIndex(
@@ -109,7 +110,7 @@ function saveUser(data: UserFormData) {
   closeForm()
 }
 
-// Delete user
+// Delete user (temporary local behavior, not API)
 function deleteUser(user: User) {
   const confirmed = window.confirm(
     `Are you sure you want to delete ${user.name}?`
@@ -130,15 +131,13 @@ function closeForm() {
 </script>
 
 <template>
-  <AdminLayout title="User Management">
-
+  <div>
     <!-- Page heading -->
     <section class="mb-8 flex flex-wrap items-start justify-between gap-4">
       <div>
         <h2 class="text-2xl font-semibold tracking-tight text-[#352820] sm:text-3xl">
           Your team, in one place
         </h2>
-
         <p class="mt-2 text-sm text-[#8F7D6F]">
           Manage staff access, permissions and account status.
         </p>
@@ -155,7 +154,6 @@ function closeForm() {
 
     <!-- Summary cards -->
     <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
       <div class="rounded-xl bg-white p-5">
         <p class="text-sm text-[#8F7D6F]">Total employees</p>
         <p class="mt-3 text-3xl font-semibold text-[#352820]">
@@ -187,15 +185,12 @@ function closeForm() {
         </p>
         <p class="mt-2 text-xs text-[#438267]">POS and order access</p>
       </div>
-
     </section>
 
     <!-- Search and filters -->
     <section class="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-
       <div class="flex w-full items-center gap-3 rounded-lg border border-[#E9DFD4] bg-white px-4 py-3 lg:max-w-md">
         <Search :size="17" class="shrink-0 text-[#9A897B]" />
-
         <input
           v-model="searchQuery"
           type="search"
@@ -224,17 +219,12 @@ function closeForm() {
           <option>Disabled</option>
         </select>
       </div>
-
     </section>
 
     <!-- User table -->
     <section class="overflow-hidden rounded-xl bg-white">
-
       <div class="border-b border-[#F0E9E2] px-6 py-5">
-        <h3 class="font-semibold text-[#352820]">
-          Team members
-        </h3>
-
+        <h3 class="font-semibold text-[#352820]">Team members</h3>
         <p class="mt-1 text-xs text-[#8F7D6F]">
           View and manage your team members.
         </p>
@@ -248,13 +238,11 @@ function closeForm() {
         @delete="deleteUser"
       />
 
-      <!-- Total members -->
       <div class="border-t border-[#F0E9E2] px-5 py-4">
         <p class="text-xs text-[#8F7D6F]">
           Showing {{ filteredUsers.length }} of {{ totalUsers }} employees
         </p>
       </div>
-
     </section>
 
     <!-- Create/Edit form -->
@@ -264,6 +252,5 @@ function closeForm() {
       @save="saveUser"
       @close="closeForm"
     />
-
-  </AdminLayout>
+  </div>
 </template>
