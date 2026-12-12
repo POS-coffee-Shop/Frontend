@@ -32,11 +32,9 @@ async function handleSubmit() {
     const data = await loginApi({
       email: trimmedEmail,
       password: password.value,
-      rememberMe: rememberMe.value,
     })
-    if (data.token) {
-      localStorage.setItem('token', data.token)
-    }
+    const tokenStorage = rememberMe.value ? localStorage : sessionStorage
+    tokenStorage.setItem('token', data.access_token)
     statusMessage.value = `Signed in as ${trimmedEmail}.`
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : 'Login failed.'

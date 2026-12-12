@@ -3,14 +3,20 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL
 export interface LoginPayload {
   email: string
   password: string
-  rememberMe?: boolean
 }
 
 export interface RegisterPayload {
   name: string
   email: string
   password: string
-  password_confirmation?: string
+  password_confirmation: string
+}
+
+export interface AuthResponse {
+  message: string
+  user: unknown
+  access_token: string
+  token_type: 'Bearer'
 }
 
 async function postJson<T>(endpoint: string, body: unknown): Promise<T> {
@@ -30,7 +36,7 @@ async function postJson<T>(endpoint: string, body: unknown): Promise<T> {
 }
 
 export const loginApi = (payload: LoginPayload) =>
-  postJson<{ token?: string; user?: unknown }>('/login', payload)
+  postJson<AuthResponse>('/login', payload)
 
 export const registerApi = (payload: RegisterPayload) =>
-  postJson<{ token?: string; user?: unknown }>('/register', payload)
+  postJson<AuthResponse>('/register', payload)
