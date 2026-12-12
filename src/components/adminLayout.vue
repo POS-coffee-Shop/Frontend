@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { RouterView } from 'vue-router'
 
 import AdminSidebar from './adminSidebar.vue'
 import AdminHeader from './adminHeader.vue'
@@ -10,7 +11,7 @@ defineProps<{
 }>()
 
 const mobileOpen = ref(false)
-const userName = 'chhiv'
+const userName = 'admin1'
 const userRole = 'Administrator'
 </script>
 
@@ -30,7 +31,7 @@ const userRole = 'Administrator'
         />
 
       <main class="p-4 sm:p-6 lg:p-8">
-        <slot />
+        <RouterView />
       </main>
     </div>
   </div>

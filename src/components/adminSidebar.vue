@@ -22,8 +22,8 @@ const emit = defineEmits<{
 }>()
 
 const menuItems = [
-  { label: 'Dashboard', icon: LayoutDashboard },
-  { label: 'Users', icon: Users, active: true },
+  { label: 'Dashboard', icon: LayoutDashboard, active: true },
+  { label: 'Users', icon: Users },
   { label: 'Products', icon: Coffee },
   { label: 'Categories', icon: Shapes },
   { label: 'Inventory', icon: Package },

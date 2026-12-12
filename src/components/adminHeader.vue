@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import {
   Menu,
   Bell,
@@ -21,6 +21,25 @@ const emit = defineEmits<{
 }>()
 
 const showProfileMenu = ref(false)
+
+// Close dropdown when clicking outside
+const handleClickOutside = (event: MouseEvent) => {
+  const target = event.target as HTMLElement
+
+  if (!target.closest('.profile-dropdown')) {
+    showProfileMenu.value = false
+  }
+}
+
+// Add event listener when component is mounted
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+// Remove event listener when component is unmounted
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <template>
@@ -57,7 +76,7 @@ const showProfileMenu = ref(false)
       </button>
 
       <!-- Profile dropdown container -->
-      <div class="relative">
+      <div class="relative profile-dropdown">
         <button
           type="button"
           class="flex items-center gap-2 rounded-xl p-2 hover:bg-[#F8F4EF] md:gap-3"
