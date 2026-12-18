@@ -6,11 +6,12 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/admin'
+      redirect: '/admin/checkout',
     },
     {
       path: '/admin',
       component: AdminLayout,
+<<<<<<< HEAD
       props: {
         title: 'Admin Dashboard'
       },
@@ -25,6 +26,26 @@ const router = createRouter({
       path: '/register',
       name: 'register',
       component: () => import('@/Auth/Register.vue'),
+=======
+      children: [
+        {
+          path: '',
+          redirect: '/admin/checkout',
+        },
+        {
+          path: 'checkout',
+          name: 'checkout',
+          component: () => import('@/views/CheckoutView.vue'),
+          meta: { title: 'POS Checkout' },
+        },
+        {
+          path: 'payment',
+          name: 'payment',
+          component: () => import('@/views/PaymentView.vue'),
+          meta: { title: 'Payment' },
+        },
+      ],
+>>>>>>> feature/checkout&payment
     },
   ],
 })
