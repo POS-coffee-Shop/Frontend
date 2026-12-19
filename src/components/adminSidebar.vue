@@ -12,6 +12,7 @@ import {
   Settings,
   X,
 } from '@lucide/vue'
+import { useRoute, useRouter } from 'vue-router'
 
 defineProps<{
   mobileOpen: boolean
@@ -21,17 +22,25 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const route = useRoute()
+const router = useRouter()
+
 const menuItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, active: true },
-  { label: 'Users', icon: Users },
-  { label: 'Products', icon: Coffee },
-  { label: 'Categories', icon: Shapes },
-  { label: 'Inventory', icon: Package },
-  { label: 'POS Checkout', icon: ShoppingBasket },
-  { label: 'Sales History', icon: History },
-  { label: 'Reports', icon: ChartColumn },
-  { label: 'Settings', icon: Settings },
+  { label: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
+  { label: 'Users', icon: Users, path: '/users' },
+  { label: 'Products', icon: Coffee, path: '/products' },
+  { label: 'Categories', icon: Shapes, path: '/categories' },
+  { label: 'Inventory', icon: Package, path: '/inventory' },
+  { label: 'POS Checkout', icon: ShoppingBasket, path: '/pos' },
+  { label: 'Sales History', icon: History, path: '/sales-history' },
+  { label: 'Reports', icon: ChartColumn, path: '/reports' },
+  { label: 'Settings', icon: Settings, path: '/settings' },
 ]
+
+function navigate(item: (typeof menuItems)[number]) {
+  emit('close')
+  void router.push(item.path)
+}
 </script>
 
 <template>
@@ -79,10 +88,10 @@ const menuItems = [
         v-for="item in menuItems"
         :key="item.label"
         class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
-        :class="item.active
+        :class="route.path === item.path
           ? 'bg-[#80594A] font-semibold text-white'
           : 'text-[#F0E5DC] hover:bg-white/10'"
-        @click="emit('close')"
+        @click="navigate(item)"
       >
         <component
           :is="item.icon"

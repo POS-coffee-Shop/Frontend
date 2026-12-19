@@ -1,27 +1,23 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { Category } from '../../types/category'
-
-const props = defineProps<{ categories: Category[] }>()
-const totalProducts = computed(() => props.categories.reduce((total, category) => total + category.itemCount, 0))
+defineProps<{ categoryCount: number; itemCount: number; mostPopular: string }>()
 </script>
 
 <template>
-  <section class="stats-grid" aria-label="Category statistics">
-    <article class="stat-card">
-      <span class="stat-label">Total categories</span>
-      <strong class="stat-value">{{ categories.length }}</strong>
-      <span class="stat-note">Simple, organized navigation</span>
+  <section aria-label="Category statistics" class="grid gap-4 md:grid-cols-3">
+    <article class="rounded-lg border border-[#E7DED4] bg-white px-6 py-5">
+      <p class="text-xs text-[#8C7A6C]">Total categories</p>
+      <p class="mt-3 text-2xl font-bold text-[#352820]">{{ categoryCount }}</p>
+      <p class="mt-2 text-[11px] text-[#A47A64]">Simple, organized navigation</p>
     </article>
-    <article class="stat-card">
-      <span class="stat-label">Products organized</span>
-      <strong class="stat-value">{{ totalProducts }}</strong>
-      <span class="stat-note">Every item has a category</span>
+    <article class="rounded-lg border border-[#E7DED4] bg-white px-6 py-5">
+      <p class="text-xs text-[#8C7A6C]">Products organized</p>
+      <p class="mt-3 text-2xl font-bold text-[#352820]">{{ itemCount }}</p>
+      <p class="mt-2 text-[11px] text-[#A47A64]">Every item lives in a category</p>
     </article>
-    <article class="stat-card">
-      <span class="stat-label">Most popular</span>
-      <strong class="stat-value stat-word">Coffee</strong>
-      <span class="stat-note">62% of total revenue</span>
+    <article class="rounded-lg border border-[#E7DED4] bg-white px-6 py-5">
+      <p class="text-xs text-[#8C7A6C]">Most popular</p>
+      <p class="mt-3 text-2xl font-bold text-[#352820]">{{ mostPopular }}</p>
+      <p class="mt-2 text-[11px] text-[#A47A64]">62% of total revenue</p>
     </article>
   </section>
 </template>

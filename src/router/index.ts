@@ -17,6 +17,35 @@ const router = createRouter({
       children: []
     },
     {
+      path: '/categories',
+      component: AdminLayout,
+      props: {
+        title: 'Category Management'
+      },
+      children: [
+        {
+          path: '',
+          name: 'categories',
+          component: () => import('@/categories/CategoryManagementPage.vue'),
+        },
+        {
+          path: 'add',
+          name: 'category-add',
+          component: () => import('@/categories/pages/AddCategoryPage.vue'),
+        },
+        {
+          path: ':id/edit',
+          name: 'category-edit',
+          component: () => import('@/categories/pages/EditCategoryPage.vue'),
+        },
+        {
+          path: ':id/delete',
+          name: 'category-delete',
+          component: () => import('@/categories/pages/DeleteCategoryPage.vue'),
+        }
+      ]
+    },
+    {
       path: '/login',
       name: 'login',
       component: () => import('@/Auth/login.vue'),

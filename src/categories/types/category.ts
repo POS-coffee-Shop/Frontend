@@ -4,5 +4,5 @@ export interface Category {
   description: string
   itemCount: number
   displayOrder: number
-  isVisible: boolean
+  status: 'Visible' | 'Hidden'
 }
