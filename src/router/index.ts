@@ -46,6 +46,25 @@ const router = createRouter({
       ]
     },
     {
+      path: '/inventory',
+      component: AdminLayout,
+      props: {
+        title: 'Inventory'
+      },
+      children: [
+        {
+          path: '',
+          name: 'inventory',
+          component: () => import('@/pages/InventoryPage.vue'),
+        },
+        {
+          path: ':id/update',
+          name: 'inventory-update',
+          component: () => import('@/pages/InventoryUpdatePage.vue'),
+        }
+      ]
+    },
+    {
       path: '/login',
       name: 'login',
       component: () => import('@/Auth/login.vue'),
