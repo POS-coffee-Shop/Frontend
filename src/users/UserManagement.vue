@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 
 import {
   Plus,
@@ -10,10 +10,18 @@ import {
 import BaseTable from '../components/BaseTable.vue'
 import UserForm from './UserForm.vue'
 
-import type { User, UserFormData } from './userService'
+import {
+  getUsers,
+  type User,
+  type UserFormData,
+} from './userService'
 
-// Empty array: real users will come from the API later.
+// Users from backend API
 const users = ref<User[]>([])
+
+// Loading and error states
+const isLoading = ref(false)
+const errorMessage = ref('')
 
 // Table columns
 const columns = [
@@ -69,6 +77,26 @@ const filteredUsers = computed(() => {
   })
 })
 
+// GET: Load users from backend
+async function loadUsers() {
+  isLoading.value = true
+  errorMessage.value = ''
+
+  try {
+    users.value = await getUsers()
+  } catch (error) {
+    console.error('Error fetching users:', error)
+    errorMessage.value = 'Unable to load users. Please try again.'
+  } finally {
+    isLoading.value = false
+  }
+}
+
+// Automatically fetch users when page opens
+onMounted(() => {
+  loadUsers()
+})
+
 // Open create form
 function openCreateForm() {
   selectedUser.value = null
@@ -81,7 +109,7 @@ function openEditForm(user: User) {
   showForm.value = true
 }
 
-// Save user (temporary local behavior, not API)
+// Save user (temporary local behavior, not API yet)
 function saveUser(data: UserFormData) {
   if (selectedUser.value) {
     const index = users.value.findIndex(
@@ -110,7 +138,7 @@ function saveUser(data: UserFormData) {
   closeForm()
 }
 
-// Delete user (temporary local behavior, not API)
+// Delete user (temporary local behavior, not API yet)
 function deleteUser(user: User) {
   const confirmed = window.confirm(
     `Are you sure you want to delete ${user.name}?`
@@ -230,7 +258,28 @@ function closeForm() {
         </p>
       </div>
 
+      <p
+        v-if="isLoading"
+        class="p-5 text-sm text-[#8F7D6F]"
+      >
+        Loading users...
+      </p>
+
+      <div
+        v-else-if="errorMessage"
+        class="p-5 text-sm text-red-600"
+      >
+        {{ errorMessage }}
+        <button
+          class="ml-2 font-semibold underline"
+          @click="loadUsers"
+        >
+          Retry
+        </button>
+      </div>
+
       <BaseTable
+        v-else
         :columns="columns"
         :data="filteredUsers"
         empty-message="No users found. Try another search."

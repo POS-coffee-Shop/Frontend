@@ -1,5 +1,8 @@
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
 import {
   LayoutDashboard,
   Users,
@@ -21,17 +24,33 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const route = useRoute()
+const router = useRouter()
+
 const menuItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, active: true },
-  { label: 'Users', icon: Users },
-  { label: 'Products', icon: Coffee },
-  { label: 'Categories', icon: Shapes },
-  { label: 'Inventory', icon: Package },
-  { label: 'POS Checkout', icon: ShoppingBasket },
-  { label: 'Sales History', icon: History },
-  { label: 'Reports', icon: ChartColumn },
-  { label: 'Settings', icon: Settings },
+  { label: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
+  { label: 'Users', icon: Users, path: '/admin/users' },
+  { label: 'Products', icon: Coffee, path: '/admin/products' },
+  { label: 'Categories', icon: Shapes, path: '/admin/categories' },
+  { label: 'Inventory', icon: Package, path: '/admin/inventory' },
+  { label: 'POS Checkout', icon: ShoppingBasket, path: '/admin/checkout' },
+  { label: 'Sales History', icon: History, path: '/admin/sales' },
+  { label: 'Reports', icon: ChartColumn, path: '/admin/reports' },
+  { label: 'Settings', icon: Settings, path: '/admin/settings' },
 ]
+
+const isActive = (path: string) => {
+  if (path === '/admin') {
+    return route.path === '/admin'
+  }
+
+  return route.path === path || route.path.startsWith(path + '/')
+}
+
+function navigateTo(path: string) {
+  router.push(path)
+  emit('close')
+}
 </script>
 
 <template>
@@ -79,10 +98,10 @@ const menuItems = [
         v-for="item in menuItems"
         :key="item.label"
         class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
-        :class="item.active
+        :class="isActive(item.path)
           ? 'bg-[#80594A] font-semibold text-white'
           : 'text-[#F0E5DC] hover:bg-white/10'"
-        @click="emit('close')"
+        @click="navigateTo(item.path)"
       >
         <component
           :is="item.icon"
