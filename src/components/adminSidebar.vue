@@ -1,8 +1,5 @@
-
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-
+import { useRoute, RouterLink } from 'vue-router'
 import {
   LayoutDashboard,
   Users,
@@ -14,7 +11,7 @@ import {
   ChartColumn,
   Settings,
   X,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 defineProps<{
   mobileOpen: boolean
@@ -25,13 +22,12 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
-const router = useRouter()
 
 const menuItems = [
   { label: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
   { label: 'Users', icon: Users, path: '/admin/users' },
   { label: 'Products', icon: Coffee, path: '/admin/products' },
-  { label: 'Categories', icon: Shapes, path: '/admin/categories' },
+  { label: 'Categories', icon: Shapes, path: '/categories' },
   { label: 'Inventory', icon: Package, path: '/admin/inventory' },
   { label: 'POS Checkout', icon: ShoppingBasket, path: '/admin/checkout' },
   { label: 'Sales History', icon: History, path: '/admin/sales' },
@@ -45,11 +41,6 @@ const isActive = (path: string) => {
   }
 
   return route.path === path || route.path.startsWith(path + '/')
-}
-
-function navigateTo(path: string) {
-  router.push(path)
-  emit('close')
 }
 </script>
 
@@ -94,14 +85,15 @@ function navigateTo(path: string) {
 
     <!-- Menu -->
     <nav class="flex-1 space-y-2 overflow-y-auto px-3">
-      <button
+      <RouterLink
         v-for="item in menuItems"
         :key="item.label"
+        :to="item.path"
         class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
         :class="isActive(item.path)
           ? 'bg-[#80594A] font-semibold text-white'
           : 'text-[#F0E5DC] hover:bg-white/10'"
-        @click="navigateTo(item.path)"
+        @click="emit('close')"
       >
         <component
           :is="item.icon"
@@ -110,7 +102,7 @@ function navigateTo(path: string) {
         />
 
         <span>{{ item.label }}</span>
-      </button>
+      </RouterLink>
     </nav>
 
     <!-- Footer -->

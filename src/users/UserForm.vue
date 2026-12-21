@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 import { reactive, ref, computed, watch } from 'vue'
-import { ArrowLeft, AlertTriangle } from 'lucide-vue-next'
+import { ArrowLeft, AlertTriangle } from '@lucide/vue'
 
 import type { User, UserFormData } from './userService'
 

@@ -5,7 +5,7 @@ import { computed, ref, onMounted } from 'vue'
 import {
   Plus,
   Search,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 import BaseTable from '../components/BaseTable.vue'
 import UserForm from './UserForm.vue'

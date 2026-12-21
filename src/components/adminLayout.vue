@@ -1,18 +1,19 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
+import { computed } from 'vue'
 
 import AdminSidebar from './adminSidebar.vue'
 import AdminHeader from './adminHeader.vue'
 
-defineProps<{
-  title: string
-}>()
-
 const mobileOpen = ref(false)
 const userName = 'admin1'
 const userRole = 'Administrator'
+const route = useRoute()
+const title = computed(() =>
+  typeof route.meta.title === 'string' ? route.meta.title : 'Admin Dashboard',
+)
 </script>
 
 <template>

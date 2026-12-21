@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+.alert-enter-active,
+.alert-leave-active {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.alert-enter-from,
+.alert-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
