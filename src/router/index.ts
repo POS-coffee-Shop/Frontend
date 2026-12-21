@@ -11,11 +11,29 @@ const router = createRouter({
     {
       path: '/admin',
       component: AdminLayout,
-<<<<<<< HEAD
       props: {
         title: 'Admin Dashboard'
       },
-      children: []
+      children: [
+        {
+          path: 'checkout',
+          name: 'pos-checkout',
+          component: () => import('@/features/pos/checkout/CheckoutPage.vue'),
+          meta: { title: 'POS Checkout' },
+        },
+        {
+          path: 'payment',
+          name: 'pos-payment',
+          component: () => import('@/features/pos/payment/PaymentPage.vue'),
+          meta: { title: 'Payment' },
+        },
+        {
+          path: 'receipt',
+          name: 'pos-receipt',
+          component: () => import('@/features/pos/receipt/ReceiptPage.vue'),
+          meta: { title: 'Receipt' },
+        },
+      ],
     },
     {
       path: '/categories',
@@ -55,26 +73,6 @@ const router = createRouter({
       path: '/register',
       name: 'register',
       component: () => import('@/Auth/Register.vue'),
-=======
-      children: [
-        {
-          path: '',
-          redirect: '/admin/checkout',
-        },
-        {
-          path: 'checkout',
-          name: 'checkout',
-          component: () => import('@/views/CheckoutView.vue'),
-          meta: { title: 'POS Checkout' },
-        },
-        {
-          path: 'payment',
-          name: 'payment',
-          component: () => import('@/views/PaymentView.vue'),
-          meta: { title: 'Payment' },
-        },
-      ],
->>>>>>> feature/checkout&payment
     },
   ],
 })

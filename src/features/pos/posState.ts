@@ -11,7 +11,7 @@ export interface Product {
   image: string
 }
 
-interface CartEntry {
+export interface CartEntry {
   productId: string
   quantity: number
 }
@@ -84,18 +84,13 @@ export const cartLines = computed(() =>
 export const subtotal = computed(() =>
   cartLines.value.reduce((sum, line) => sum + line.product.price * line.quantity, 0),
 )
-
 export const tax = computed(() => subtotal.value * 0.08)
 export const total = computed(() => subtotal.value + tax.value)
 
 export function addToCart(productId: string) {
   const existing = cartItems.value.find((item) => item.productId === productId)
-  if (existing) {
-    existing.quantity += 1
-    return
-  }
-
-  cartItems.value.push({ productId, quantity: 1 })
+  if (existing) existing.quantity += 1
+  else cartItems.value.push({ productId, quantity: 1 })
 }
 
 export function changeQuantity(productId: string, change: number) {

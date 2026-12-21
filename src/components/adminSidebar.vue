@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
 import {
   LayoutDashboard,
   Users,
@@ -12,10 +13,6 @@ import {
   Settings,
   X,
 } from '@lucide/vue'
-<<<<<<< HEAD
-=======
-import { RouterLink, useRoute } from 'vue-router'
->>>>>>> feature/checkout&payment
 
 defineProps<{
   mobileOpen: boolean
