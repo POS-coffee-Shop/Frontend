@@ -19,7 +19,7 @@ function submit() {
     ? item.value.quantity + amount
     : Math.max(0, item.value.quantity - amount)
 
-  void router.push('/inventory')
+  void router.push('/admin/inventory')
 }
 </script>
 
@@ -64,7 +64,7 @@ function submit() {
         </div>
 
         <div class="mt-8 flex justify-end gap-3">
-          <button type="button" class="h-10 rounded-md border border-[#E4DBD2] px-4 text-xs text-[#594638] hover:bg-[#F8F5F1]" @click="router.push('/inventory')">
+          <button type="button" class="h-10 rounded-md border border-[#E4DBD2] px-4 text-xs text-[#594638] hover:bg-[#F8F5F1]" @click="router.push('/admin/inventory')">
             Cancel
           </button>
           <button type="submit" class="h-10 rounded-md bg-[#4B2E22] px-4 text-xs font-semibold text-white hover:bg-[#352018]">

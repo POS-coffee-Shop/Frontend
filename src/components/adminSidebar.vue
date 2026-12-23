@@ -1,5 +1,5 @@
-
 <script setup lang="ts">
+import { useRoute, RouterLink } from 'vue-router'
 import {
   LayoutDashboard,
   Users,
@@ -12,7 +12,6 @@ import {
   Settings,
   X,
 } from '@lucide/vue'
-import { useRoute, useRouter } from 'vue-router'
 
 defineProps<{
   mobileOpen: boolean
@@ -23,23 +22,25 @@ const emit = defineEmits<{
 }>()
 
 const route = useRoute()
-const router = useRouter()
 
 const menuItems = [
   { label: 'Dashboard', icon: LayoutDashboard, path: '/admin' },
-  { label: 'Users', icon: Users, path: '/users' },
-  { label: 'Products', icon: Coffee, path: '/products' },
+  { label: 'Users', icon: Users, path: '/admin/users' },
+  { label: 'Products', icon: Coffee, path: '/admin/products' },
   { label: 'Categories', icon: Shapes, path: '/categories' },
-  { label: 'Inventory', icon: Package, path: '/inventory' },
-  { label: 'POS Checkout', icon: ShoppingBasket, path: '/pos' },
-  { label: 'Sales History', icon: History, path: '/sales-history' },
-  { label: 'Reports', icon: ChartColumn, path: '/reports' },
-  { label: 'Settings', icon: Settings, path: '/settings' },
+  { label: 'Inventory', icon: Package, path: '/admin/inventory' },
+  { label: 'POS Checkout', icon: ShoppingBasket, path: '/admin/checkout' },
+  { label: 'Sales History', icon: History, path: '/admin/sales' },
+  { label: 'Reports', icon: ChartColumn, path: '/admin/reports' },
+  { label: 'Settings', icon: Settings, path: '/admin/settings' },
 ]
 
-function navigate(item: (typeof menuItems)[number]) {
-  emit('close')
-  void router.push(item.path)
+const isActive = (path: string) => {
+  if (path === '/admin') {
+    return route.path === '/admin'
+  }
+
+  return route.path === path || route.path.startsWith(path + '/')
 }
 </script>
 
@@ -84,14 +85,15 @@ function navigate(item: (typeof menuItems)[number]) {
 
     <!-- Menu -->
     <nav class="flex-1 space-y-2 overflow-y-auto px-3">
-      <button
+      <RouterLink
         v-for="item in menuItems"
         :key="item.label"
+        :to="item.path"
         class="flex w-full items-center gap-4 rounded-lg px-4 py-3 text-left text-sm transition"
-        :class="route.path === item.path
+        :class="isActive(item.path)
           ? 'bg-[#80594A] font-semibold text-white'
           : 'text-[#F0E5DC] hover:bg-white/10'"
-        @click="navigate(item)"
+        @click="emit('close')"
       >
         <component
           :is="item.icon"
@@ -100,7 +102,7 @@ function navigate(item: (typeof menuItems)[number]) {
         />
 
         <span>{{ item.label }}</span>
-      </button>
+      </RouterLink>
     </nav>
 
     <!-- Footer -->

@@ -1,26 +1,70 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AdminLayout from '../components/adminLayout.vue'
+import UserManagement from '../users/UserManagement.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      redirect: '/admin'
+      redirect: '/admin/checkout',
     },
     {
       path: '/admin',
       component: AdminLayout,
       props: {
-        title: 'Admin Dashboard'
+        title: 'Admin Dashboard',
       },
-      children: []
+      children: [
+        {
+          path: 'users',
+          name: 'user-management',
+          component: UserManagement,
+          meta: { title: 'User Management' },
+        },
+        {
+          path: 'checkout',
+          name: 'pos-checkout',
+          component: () => import('@/features/pos/checkout/CheckoutPage.vue'),
+          meta: { title: 'POS Checkout' },
+        },
+        {
+          path: 'payment',
+          name: 'pos-payment',
+          component: () => import('@/features/pos/payment/PaymentPage.vue'),
+          meta: { title: 'Payment' },
+        },
+        {
+          path: 'receipt',
+          name: 'pos-receipt',
+          component: () => import('@/features/pos/receipt/ReceiptPage.vue'),
+          meta: { title: 'Receipt' },
+        },
+        {
+          path: 'inventory',
+          name: 'admin-inventory',
+          component: () => import('@/pages/InventoryPage.vue'),
+          meta: { title: 'Inventory' },
+        },
+        {
+          path: 'inventory/restock',
+          name: 'admin-inventory-restock',
+          component: () => import('@/pages/RestockInventoryPage.vue'),
+          meta: { title: 'Restock Inventory' },
+        },
+        {
+          path: 'inventory/:id/update',
+          name: 'admin-inventory-update',
+          component: () => import('@/pages/InventoryUpdatePage.vue'),
+          meta: { title: 'Update stock' },
+        },
+      ],
     },
     {
       path: '/categories',
       component: AdminLayout,
       props: {
-        title: 'Category Management'
+        title: 'Category Management',
       },
       children: [
         {
@@ -42,27 +86,16 @@ const router = createRouter({
           path: ':id/delete',
           name: 'category-delete',
           component: () => import('@/categories/pages/DeleteCategoryPage.vue'),
-        }
-      ]
+        },
+      ],
     },
     {
       path: '/inventory',
-      component: AdminLayout,
-      props: {
-        title: 'Inventory'
-      },
-      children: [
-        {
-          path: '',
-          name: 'inventory',
-          component: () => import('@/pages/InventoryPage.vue'),
-        },
-        {
-          path: ':id/update',
-          name: 'inventory-update',
-          component: () => import('@/pages/InventoryUpdatePage.vue'),
-        }
-      ]
+      redirect: '/admin/inventory',
+    },
+    {
+      path: '/inventory/:id/update',
+      redirect: (to) => `/admin/inventory/${to.params.id}/update`,
     },
     {
       path: '/login',
