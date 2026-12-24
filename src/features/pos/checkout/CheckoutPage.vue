@@ -90,18 +90,18 @@ function goToPayment() {
             :key="product.id"
             class="overflow-hidden rounded-xl border border-[#eee4da] bg-white p-2 transition hover:-translate-y-0.5 hover:shadow-md"
           >
-            <div class="relative aspect-[1.55] overflow-hidden rounded-lg bg-[#eadbca]">
+            <div class="relative aspect-[1.55] overflow-hidden rounded-lg bg-[#eadbca] cursor-grab">
               <img :src="product.image" :alt="product.name" class="h-full w-full object-cover" loading="lazy" />
               <span
                 v-if="quantityFor(product.id)"
-                class="absolute left-2 top-2 rounded-full bg-[#4b2e22] px-2.5 py-1 text-[11px] font-semibold text-white"
+                class="absolute left-2 top-2 rounded-full bg-[#4b2e22] px-2.5 py-1 text-[11px] font-semibold text-white "
               >
                 {{ quantityFor(product.id) }} in order
               </span>
             </div>
             <div class="flex items-end justify-between gap-2 px-1 pb-1 pt-3">
               <div class="min-w-0">
-                <p class="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#a18a77]">
+                <p class="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#a18a77] ">
                   {{ product.category }}
                 </p>
                 <h3 class="mt-1 truncate text-sm font-semibold text-[#403128]">{{ product.name }}</h3>
@@ -110,7 +110,7 @@ function goToPayment() {
               <button
                 type="button"
                 :aria-label="`Add ${product.name} to order`"
-                class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#4b2e22] transition hover:bg-[#f4ece3]"
+                class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[#4b2e22] transition hover:bg-[#f4ece3] cursor-pointer"
                 @click="addToCart(product.id)"
               >
                 <Plus :size="18" />
