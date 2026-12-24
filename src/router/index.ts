@@ -46,6 +46,12 @@ const router = createRouter({
           component: () => import('@/features/pos/receipt/ReceiptPage.vue'),
           meta: { title: 'Receipt' },
         },
+        {
+          path: 'reports',
+          name: 'sales-reports',
+          component: () => import('@/reports/SalesReportsPage.vue'),
+          meta: { title: 'Sales Reports' },
+        },
       ],
     },
     {
