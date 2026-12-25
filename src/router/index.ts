@@ -23,6 +23,12 @@ const router = createRouter({
           meta: { title: 'User Management' },
         },
         {
+          path: 'products',
+          name: 'product-management',
+          component: () => import('@/products/ProductManagement.vue'),
+          meta: { title: 'Product Management' },
+        },
+        {
           path: 'checkout',
           name: 'pos-checkout',
           component: () => import('@/features/pos/checkout/CheckoutPage.vue'),
