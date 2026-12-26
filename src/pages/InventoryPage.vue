@@ -116,7 +116,7 @@ function restockInventory() {
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[780px] text-left text-xs">
+        <table class="w-full min-w-195 text-left text-xs">
           <thead class="text-[10px] font-semibold uppercase tracking-wide text-[#A09286]">
             <tr>
               <th class="px-5 py-3">Item / Ingredient</th>
