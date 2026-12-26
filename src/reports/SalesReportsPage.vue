@@ -192,7 +192,7 @@ function exportReport() {
             v-for="view in reportViews"
             :key="view"
             type="button"
-            class="min-w-[78px] rounded-md px-3 py-2 text-xs font-medium transition"
+            class="min-w-19.5 rounded-md px-3 py-2 text-xs font-medium transition"
             :class="selectedView === view
               ? 'bg-white text-[#4B2E22] shadow-sm'
               : 'text-[#806B5B] hover:text-[#4B2E22]'"
@@ -217,7 +217,7 @@ function exportReport() {
           Reporting period
           <select
             v-model="selectedView"
-            class="h-10 min-w-[220px] rounded-lg border border-[#E9E0D8] bg-white px-3 text-xs text-[#57463B] outline-none focus:border-[#80594A]"
+            class="h-10 min-w-55 rounded-lg border border-[#E9E0D8] bg-white px-3 text-xs text-[#57463B] outline-none focus:border-[#80594A]"
           >
             <option v-for="view in reportViews" :key="view" :value="view">
               {{ reports[view].period }}
@@ -319,7 +319,7 @@ function exportReport() {
       <article class="min-w-0 rounded-xl border border-[#F0E9E2] bg-white p-4 sm:p-5">
         <h3 class="text-sm font-semibold text-[#3D2C24]">Best-selling products</h3>
         <div class="mt-4 min-w-0 overflow-x-auto">
-          <table class="w-full min-w-[440px] border-collapse text-left text-xs">
+          <table class="w-full min-w-110 border-collapse text-left text-xs">
             <thead>
               <tr class="border-b border-[#F0E9E2] text-[9px] font-medium uppercase tracking-wide text-[#9B8879]">
                 <th class="pb-3 pr-3">Product</th>
