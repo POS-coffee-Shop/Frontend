@@ -46,42 +46,6 @@ const router = createRouter({
           component: () => import('@/features/pos/receipt/ReceiptPage.vue'),
           meta: { title: 'Receipt' },
         },
-        {
-          path: 'sales',
-          name: 'sales-history',
-          component: () => import('@/pages/SalesHistoryPage.vue'),
-          meta: { title: 'Sales History' },
-        },
-        {
-          path: 'sales/:id',
-          name: 'sales-order-detail',
-          component: () => import('@/pages/SalesOrderDetailPage.vue'),
-          meta: { title: 'Order Detail' },
-        },
-        {
-          path: 'sales/:id/void',
-          name: 'sales-void',
-          component: () => import('@/pages/VoidSalePage.vue'),
-          meta: { title: 'Void Sale' },
-        },
-        {
-          path: 'inventory',
-          name: 'admin-inventory',
-          component: () => import('@/pages/InventoryPage.vue'),
-          meta: { title: 'Inventory' },
-        },
-        {
-          path: 'inventory/restock',
-          name: 'admin-inventory-restock',
-          component: () => import('@/pages/RestockInventoryPage.vue'),
-          meta: { title: 'Restock Inventory' },
-        },
-        {
-          path: 'inventory/:id/update',
-          name: 'admin-inventory-update',
-          component: () => import('@/pages/InventoryUpdatePage.vue'),
-          meta: { title: 'Update stock' },
-        },
       ],
     },
     {

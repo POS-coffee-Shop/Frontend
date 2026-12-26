@@ -46,7 +46,7 @@ function goToPayment() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-[1500px]">
+  <div class="mx-auto max-w-375">
     <div class="mb-5">
       <h2 class="text-2xl font-semibold tracking-tight text-[#3d2c24] sm:text-[28px]">
         Let’s make something good.
@@ -138,7 +138,7 @@ function goToPayment() {
           <span class="text-[#9b8879]">Dine-in</span>
         </div>
 
-        <div class="mt-2 max-h-[250px] divide-y divide-[#f1e9e1] overflow-y-auto">
+        <div class="mt-2 max-h-62.5 divide-y divide-[#f1e9e1] overflow-y-auto">
           <div v-for="line in cartLines" :key="line.product.id" class="flex gap-3 py-3">
             <img :src="line.product.image" :alt="line.product.name" class="h-12 w-14 rounded-md object-cover" />
             <div class="min-w-0 flex-1">
