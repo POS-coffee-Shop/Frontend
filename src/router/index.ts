@@ -7,7 +7,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/admin/checkout',
+      redirect: '/admin',
     },
     {
       path: '/admin',
@@ -16,6 +16,12 @@ const router = createRouter({
         title: 'Admin Dashboard',
       },
       children: [
+        {
+          path: '',
+          name: 'dashboard',
+          component: () => import('@/pages/DashboardPage.vue'),
+          meta: { title: 'Dashboard' },
+        },
         {
           path: 'users',
           name: 'user-management',
