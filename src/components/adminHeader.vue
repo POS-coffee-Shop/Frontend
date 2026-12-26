@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   Menu,
   Bell,
@@ -9,6 +10,7 @@ import {
   Settings,
   LogOut,
 } from '@lucide/vue'
+import { logoutApi } from '@/services/authApi'
 
 defineProps<{
   title: string
@@ -20,7 +22,27 @@ const emit = defineEmits<{
   toggleSidebar: []
 }>()
 
+const router = useRouter()
 const showProfileMenu = ref(false)
+const logoutError = ref('')
+
+async function handleSignOut() {
+  logoutError.value = ''
+
+  const token = localStorage.getItem('token') ?? sessionStorage.getItem('token')
+  try {
+    if (token) {
+      await logoutApi(token)
+    }
+
+    localStorage.removeItem('token')
+    sessionStorage.removeItem('token')
+    showProfileMenu.value = false
+    await router.replace('/login')
+  } catch (err) {
+    logoutError.value = err instanceof Error ? err.message : 'Logout failed.'
+  }
+}
 
 // Close dropdown when clicking outside
 const handleClickOutside = (event: MouseEvent) => {
@@ -44,7 +66,7 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="flex h-[86px] items-center justify-between gap-3 border-b border-[#F0E9E2] bg-white px-4 sm:px-6 lg:px-8"
+    class="flex h-21.5 items-center justify-between gap-3 border-b border-[#F0E9E2] bg-white px-4 sm:px-6 lg:px-8"
   >
     <!-- Page title -->
     <div class="flex min-w-0 items-center gap-3">
@@ -141,10 +163,18 @@ onUnmounted(() => {
 
           <div class="my-1 border-t border-[#F0E9E2]" />
 
+          <p
+            v-if="logoutError"
+            role="alert"
+            class="px-3 py-2 text-xs text-red-600"
+          >
+            {{ logoutError }}
+          </p>
+
           <button
             type="button"
             class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-red-600 hover:bg-red-50"
-            @click="showProfileMenu = false"
+            @click="handleSignOut"
           >
             <LogOut :size="18" />
             Sign Out

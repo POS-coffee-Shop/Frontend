@@ -40,3 +40,18 @@ export const loginApi = (payload: LoginPayload) =>
 
 export const registerApi = (payload: RegisterPayload) =>
   postJson<AuthResponse>('/register', payload)
+
+export async function logoutApi(token: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/logout`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  if (!res.ok) {
+    const data = await res.json()
+    throw new Error(data.message || 'Logout failed. Please try again.')
+  }
+}

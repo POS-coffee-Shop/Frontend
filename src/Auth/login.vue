@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { loginApi } from '@/services/authApi'
 import AuthLayout from './AuthLayout.vue'
 
+const router = useRouter()
 const email = ref('')
 const password = ref('')
 const showPassword = ref(false)
@@ -35,7 +36,7 @@ async function handleSubmit() {
     })
     const tokenStorage = rememberMe.value ? localStorage : sessionStorage
     tokenStorage.setItem('token', data.access_token)
-    statusMessage.value = `Signed in as ${trimmedEmail}.`
+    await router.push('/admin')
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : 'Login failed.'
   } finally {
@@ -52,16 +53,16 @@ async function handleSubmit() {
     nav-link-text="Create an account"
     nav-link-to="/register"
   >
-    <div class="flex flex-col gap-[8px] leading-[1.4]">
+    <div class="flex flex-col gap-2 leading-[1.4]">
       <h2 class="font-semibold text-[#30251f] text-[30px]">Welcome back</h2>
       <p class="font-normal text-[#795548] text-[14px]">
         Log in to your Morning Ritual workspace.
       </p>
     </div>
 
-    <form class="flex flex-col gap-[24px]" novalidate @submit.prevent="handleSubmit">
-      <div class="flex flex-col gap-[18px]">
-        <div class="flex flex-col gap-[8px]">
+    <form class="flex flex-col gap-6" novalidate @submit.prevent="handleSubmit">
+      <div class="flex flex-col gap-4.5">
+        <div class="flex flex-col gap-2">
           <label
             for="login-email"
             class="font-medium text-[#30251f] text-[13px] leading-[1.4]"
@@ -74,11 +75,11 @@ async function handleSubmit() {
             type="email"
             autocomplete="email"
             placeholder="you@morningritual.co"
-            class="bg-[#faf8f5] border border-[#e8dccb] rounded-[8px] h-[48px] px-[14px] text-[14px] text-[#30251f] placeholder:text-[#795548] focus:outline-none focus:border-[#4b2e24] transition-colors"
+            class="bg-[#faf8f5] border border-[#e8dccb] rounded-lg h-12 px-3.5 text-[14px] text-[#30251f] placeholder:text-[#795548] focus:outline-none focus:border-[#4b2e24] transition-colors"
           />
         </div>
 
-        <div class="flex flex-col gap-[8px]">
+        <div class="flex flex-col gap-2">
           <label
             for="login-password"
             class="font-medium text-[#30251f] text-[13px] leading-[1.4]"
@@ -86,7 +87,7 @@ async function handleSubmit() {
             Password
           </label>
           <div
-            class="bg-[#faf8f5] border border-[#e8dccb] rounded-[8px] h-[48px] px-[14px] flex items-center gap-[12px] focus-within:border-[#4b2e24] transition-colors"
+            class="bg-[#faf8f5] border border-[#e8dccb] rounded-lg h-12 px-3.5 flex items-center gap-3 focus-within:border-[#4b2e24] transition-colors"
           >
             <input
               id="login-password"
@@ -107,12 +108,12 @@ async function handleSubmit() {
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-[12px]">
-        <label class="flex items-center gap-[8px] cursor-pointer select-none">
+      <div class="flex items-center justify-between gap-3">
+        <label class="flex items-center gap-2 cursor-pointer select-none">
           <input
             v-model="rememberMe"
             type="checkbox"
-            class="size-[16px] rounded-[4px] border border-[#a48b7c] accent-[#4b2e24] cursor-pointer"
+            class="size-4 rounded-sm border border-[#a48b7c] accent-[#4b2e24] cursor-pointer"
           />
           <span class="font-normal text-[#795548] text-[12px] leading-[1.4]">
             Remember me
@@ -131,7 +132,7 @@ async function handleSubmit() {
       <p
         v-if="errorMessage"
         role="alert"
-        class="text-[13px] text-[#9b2c2c] bg-[#fef2f2] border border-[#fecaca] rounded-[8px] px-[12px] py-[10px]"
+        class="text-[13px] text-[#9b2c2c] bg-[#fef2f2] border border-[#fecaca] rounded-lg px-3 py-2.5"
       >
         {{ errorMessage }}
       </p>
@@ -139,7 +140,7 @@ async function handleSubmit() {
       <p
         v-else-if="statusMessage"
         role="status"
-        class="text-[13px] text-[#4b2e24] bg-[#faf8f5] border border-[#e8dccb] rounded-[8px] px-[12px] py-[10px]"
+        class="text-[13px] text-[#4b2e24] bg-[#faf8f5] border border-[#e8dccb] rounded-lg px-3 py-2.5"
       >
         {{ statusMessage }}
       </p>
@@ -147,13 +148,13 @@ async function handleSubmit() {
       <button
         type="submit"
         :disabled="isLoading"
-        class="bg-[#4b2e24] hover:bg-[#3d251d] active:bg-[#301c16] disabled:opacity-60 disabled:cursor-not-allowed transition-colors h-[48px] w-full rounded-[8px] flex items-center justify-center font-semibold text-[14px] text-white cursor-pointer"
+        class="bg-[#4b2e24] hover:bg-[#3d251d] active:bg-[#301c16] disabled:opacity-60 disabled:cursor-not-allowed transition-colors h-12 w-full rounded-lg flex items-center justify-center font-semibold text-[14px] text-white cursor-pointer"
       >
         {{ isLoading ? 'Logging in...' : 'Log in' }}
       </button>
     </form>
 
-    <div class="flex items-center justify-center gap-[6px] text-[12px] leading-[1.4] whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5 text-[12px] leading-[1.4] whitespace-nowrap">
       <span class="font-normal text-[#795548]">Don’t have an account?</span>
       <RouterLink
         to="/register"

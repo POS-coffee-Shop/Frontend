@@ -18,7 +18,11 @@ const router = createRouter({
       children: [
         {
           path: '',
+<<<<<<< HEAD
           name: 'dashboard',
+=======
+          name: 'admin-dashboard',
+>>>>>>> 8f69225 (solve problem)
           component: () => import('@/pages/DashboardPage.vue'),
           meta: { title: 'Dashboard' },
         },
@@ -33,6 +37,24 @@ const router = createRouter({
           name: 'product-management',
           component: () => import('@/products/ProductManagement.vue'),
           meta: { title: 'Product Management' },
+        },
+        {
+          path: 'inventory',
+          name: 'admin-inventory',
+          component: () => import('@/pages/InventoryPage.vue'),
+          meta: { title: 'Inventory' },
+        },
+        {
+          path: 'inventory/restock',
+          name: 'admin-inventory-restock',
+          component: () => import('@/pages/RestockInventoryPage.vue'),
+          meta: { title: 'Restock Inventory' },
+        },
+        {
+          path: 'inventory/:id/update',
+          name: 'admin-inventory-update',
+          component: () => import('@/pages/InventoryUpdatePage.vue'),
+          meta: { title: 'Update stock' },
         },
         {
           path: 'checkout',
@@ -53,6 +75,7 @@ const router = createRouter({
           meta: { title: 'Receipt' },
         },
         {
+<<<<<<< HEAD
           path: 'inventory',
           name: 'admin-inventory',
           component: () => import('@/pages/InventoryPage.vue'),
@@ -71,6 +94,8 @@ const router = createRouter({
           meta: { title: 'Update Stock' },
         },
         {
+=======
+>>>>>>> 8f69225 (solve problem)
           path: 'sales',
           name: 'sales-history',
           component: () => import('@/pages/SalesHistoryPage.vue'),
@@ -90,9 +115,15 @@ const router = createRouter({
         },
         {
           path: 'reports',
+<<<<<<< HEAD
           name: 'reports',
           component: () => import('@/pages/ReportsPage.vue'),
           meta: { title: 'Reports' },
+=======
+          name: 'sales-reports',
+          component: () => import('@/reports/SalesReportsPage.vue'),
+          meta: { title: 'Sales Reports' },
+>>>>>>> 8f69225 (solve problem)
         },
       ],
     },
