@@ -18,11 +18,7 @@ const router = createRouter({
       children: [
         {
           path: '',
-<<<<<<< HEAD
           name: 'dashboard',
-=======
-          name: 'admin-dashboard',
->>>>>>> 8f69225 (solve problem)
           component: () => import('@/pages/DashboardPage.vue'),
           meta: { title: 'Dashboard' },
         },
@@ -75,7 +71,6 @@ const router = createRouter({
           meta: { title: 'Receipt' },
         },
         {
-<<<<<<< HEAD
           path: 'inventory',
           name: 'admin-inventory',
           component: () => import('@/pages/InventoryPage.vue'),
@@ -94,8 +89,6 @@ const router = createRouter({
           meta: { title: 'Update Stock' },
         },
         {
-=======
->>>>>>> 8f69225 (solve problem)
           path: 'sales',
           name: 'sales-history',
           component: () => import('@/pages/SalesHistoryPage.vue'),
@@ -115,15 +108,9 @@ const router = createRouter({
         },
         {
           path: 'reports',
-<<<<<<< HEAD
           name: 'reports',
           component: () => import('@/pages/ReportsPage.vue'),
           meta: { title: 'Reports' },
-=======
-          name: 'sales-reports',
-          component: () => import('@/reports/SalesReportsPage.vue'),
-          meta: { title: 'Sales Reports' },
->>>>>>> 8f69225 (solve problem)
         },
       ],
     },
