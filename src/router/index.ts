@@ -47,6 +47,24 @@ const router = createRouter({
           meta: { title: 'Receipt' },
         },
         {
+          path: 'sales',
+          name: 'sales-history',
+          component: () => import('@/pages/SalesHistoryPage.vue'),
+          meta: { title: 'Sales History' },
+        },
+        {
+          path: 'sales/:id',
+          name: 'sales-order-detail',
+          component: () => import('@/pages/SalesOrderDetailPage.vue'),
+          meta: { title: 'Order Detail' },
+        },
+        {
+          path: 'sales/:id/void',
+          name: 'sales-void',
+          component: () => import('@/pages/VoidSalePage.vue'),
+          meta: { title: 'Void Sale' },
+        },
+        {
           path: 'inventory',
           name: 'admin-inventory',
           component: () => import('@/pages/InventoryPage.vue'),
